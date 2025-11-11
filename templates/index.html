@@ -1,0 +1,40 @@
+!doctype html
+html lang=en
+  head
+    meta charset=utf-8
+    meta name=viewport content=width=device-width, initial-scale=1
+    titleTwitter Sentimenttitle
+    style
+      body { font-family Arial, sans-serif; max-width 900px; margin 24px auto; }
+      form { margin-bottom 18px; }
+      .tweet { border-bottom 1px solid #eee; padding 8px 0; }
+    style
+  head
+  body
+    h1Twitter Sentiment Analysish1
+    form method=post
+      input type=text name=keyword placeholder=Enter keyword required 
+      button type=submitFetch & Analyzebutton
+    form
+
+    {% if error %}
+      p style=color red{{ error }}p
+    {% endif %}
+
+    {% if chart %}
+      h2Sentiment Charth2
+      img src=dataimagepng;base64,{{ chart }} alt=Sentiment chart style=max-width 600px;
+    {% endif %}
+
+    h2Tweetsh2
+    div
+      {% for t in tweets %}
+        div class=tweetstrong{{ t.sentiment }}strong — {{ t.text }} em(emoji_score {{ t.emoji_score }})emdiv
+      {% endfor %}
+    div
+
+    hr 
+    pa href=trainTrain model from labeled dataa (admin)p
+  body
+html
+

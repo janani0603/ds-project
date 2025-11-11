@@ -1,0 +1,10 @@
+flask
+streamlit
+pandas
+matplotlib
+wordcloud
+tweepy
+nltk
+emoji
+scikit-learn
+joblib
